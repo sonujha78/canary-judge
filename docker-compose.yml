@@ -1,0 +1,27 @@
+name: cjg
+services:
+  stable:
+    build: ./app
+    image: cjg-app:latest
+    container_name: cjg-stable
+    environment:
+      VERSION: v1
+      FAULT: none
+  canary:
+    image: cjg-app:latest
+    container_name: cjg-canary
+    depends_on: [stable]
+    environment:
+      VERSION: v2
+      FAULT: ${CANARY_FAULT:-none}
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: cjg-nginx
+    depends_on: [stable, canary]
+    ports:
+      - "21000:80"
+    volumes:
+      - ./config/nginx:/etc/nginx/conf.d
+networks:
+  default:
+    name: cjg-net
