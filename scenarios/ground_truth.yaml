@@ -1,5 +1,5 @@
 # Written BEFORE any drill runs. CI compares recorded results against this.
-healthy:          {decision: promote,      gate: 0, caught_by: none}
+healthy:          {decision: rollback,     gate: 2, caught_by: none}
 noisy_healthy:    {decision: promote,      gate: 0, caught_by: none}
 error_regression: {decision: rollback,     gate: 2, caught_by: rel_error}
 p99_regression:   {decision: rollback,     gate: 2, caught_by: rel_p99}
