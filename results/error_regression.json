@@ -1,0 +1,46 @@
+{
+  "scenario": "error_regression",
+  "service": "demo-app",
+  "started": "2026-11-29T03:54:30+00:00",
+  "steps": [
+    {
+      "traffic_percent": 25,
+      "stable_n": 433,
+      "canary_n": 158,
+      "decision": "rollback",
+      "checks": [
+        {
+          "name": "health",
+          "status": "pass",
+          "detail": "canary is up"
+        },
+        {
+          "name": "slo_error",
+          "status": "fail",
+          "detail": "canary error rate 0.0759 vs SLO 0.02"
+        },
+        {
+          "name": "slo_p95",
+          "status": "pass",
+          "detail": "canary p95 0.045s vs SLO 0.5s"
+        },
+        {
+          "name": "rel_error",
+          "status": "fail",
+          "detail": "diff +0.0759, z=5.79, p=0.0000"
+        },
+        {
+          "name": "rel_p99",
+          "status": "pass",
+          "detail": "p99 ratio 1.00 (limit 1.5)"
+        }
+      ]
+    }
+  ],
+  "bad_since": "2026-11-29T03:54:30+00:00",
+  "recovered": "2026-11-29T03:55:15+00:00",
+  "decision": "rollback",
+  "gate": 2,
+  "blast_radius_percent": 26.73,
+  "finished": "2026-11-29T03:55:15+00:00"
+}

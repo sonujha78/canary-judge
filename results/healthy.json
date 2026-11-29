@@ -1,0 +1,78 @@
+{
+  "scenario": "healthy",
+  "service": "demo-app",
+  "started": "2026-11-29T03:48:04+00:00",
+  "steps": [
+    {
+      "traffic_percent": 25,
+      "stable_n": 436,
+      "canary_n": 153,
+      "decision": "promote",
+      "checks": [
+        {
+          "name": "health",
+          "status": "pass",
+          "detail": "canary is up"
+        },
+        {
+          "name": "slo_error",
+          "status": "pass",
+          "detail": "canary error rate 0.0000 vs SLO 0.02"
+        },
+        {
+          "name": "slo_p95",
+          "status": "pass",
+          "detail": "canary p95 0.044s vs SLO 0.5s"
+        },
+        {
+          "name": "rel_error",
+          "status": "pass",
+          "detail": "diff +0.0000, z=0.00, p=0.5000"
+        },
+        {
+          "name": "rel_p99",
+          "status": "pass",
+          "detail": "p99 ratio 1.00 (limit 1.5)"
+        }
+      ]
+    },
+    {
+      "traffic_percent": 50,
+      "stable_n": 307,
+      "canary_n": 281,
+      "decision": "promote",
+      "checks": [
+        {
+          "name": "health",
+          "status": "pass",
+          "detail": "canary is up"
+        },
+        {
+          "name": "slo_error",
+          "status": "pass",
+          "detail": "canary error rate 0.0000 vs SLO 0.02"
+        },
+        {
+          "name": "slo_p95",
+          "status": "pass",
+          "detail": "canary p95 0.045s vs SLO 0.5s"
+        },
+        {
+          "name": "rel_error",
+          "status": "pass",
+          "detail": "diff +0.0000, z=0.00, p=0.5000"
+        },
+        {
+          "name": "rel_p99",
+          "status": "pass",
+          "detail": "p99 ratio 1.01 (limit 1.5)"
+        }
+      ]
+    }
+  ],
+  "bad_since": "2026-11-29T03:48:04+00:00",
+  "decision": "promote",
+  "gate": 0,
+  "blast_radius_percent": 36.87,
+  "finished": "2026-11-29T03:49:34+00:00"
+}
