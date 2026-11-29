@@ -22,6 +22,18 @@ services:
       - "21000:80"
     volumes:
       - ./config/nginx:/etc/nginx/conf.d
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: cjg-prometheus
+    ports:
+      - "21090:9090"
+    volumes:
+      - ./config/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+  loadgen:
+    image: alpine:3.20
+    container_name: cjg-loadgen
+    depends_on: [nginx]
+    command: ["sh", "-c", "while true; do wget -q -O- http://nginx/ >/dev/null 2>&1; sleep 0.05; done"]
 networks:
   default:
     name: cjg-net
