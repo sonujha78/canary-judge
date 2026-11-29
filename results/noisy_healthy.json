@@ -1,12 +1,50 @@
 {
   "scenario": "noisy_healthy",
   "service": "demo-app",
-  "started": "2026-11-29T04:00:30+00:00",
+  "started": "2026-11-29T04:15:21+00:00",
   "steps": [
     {
       "traffic_percent": 25,
-      "stable_n": 439,
-      "canary_n": 159,
+      "stable_n": 451,
+      "canary_n": 136,
+      "decision": "promote",
+      "checks": [
+        {
+          "name": "health",
+          "status": "pass",
+          "detail": "canary is up"
+        },
+        {
+          "name": "slo_error",
+          "status": "pass",
+          "detail": "canary error rate 0.0000 vs SLO 0.02"
+        },
+        {
+          "name": "slo_p95",
+          "status": "pass",
+          "detail": "canary p95 0.044s vs SLO 0.5s"
+        },
+        {
+          "name": "rel_error",
+          "status": "pass",
+          "detail": "diff +0.0000, z=0.00, p=0.5000"
+        },
+        {
+          "name": "rel_p99",
+          "status": "pass",
+          "detail": "p99 ratio 1.00 (limit 1.5)"
+        },
+        {
+          "name": "saturation",
+          "status": "pass",
+          "detail": "canary memory 0.0 MiB (limit 20 MiB)"
+        }
+      ]
+    },
+    {
+      "traffic_percent": 50,
+      "stable_n": 308,
+      "canary_n": 294,
       "decision": "promote",
       "checks": [
         {
@@ -32,47 +70,19 @@
         {
           "name": "rel_p99",
           "status": "pass",
-          "detail": "p99 ratio 1.01 (limit 1.5)"
-        }
-      ]
-    },
-    {
-      "traffic_percent": 50,
-      "stable_n": 330,
-      "canary_n": 271,
-      "decision": "promote",
-      "checks": [
-        {
-          "name": "health",
-          "status": "pass",
-          "detail": "canary is up"
-        },
-        {
-          "name": "slo_error",
-          "status": "pass",
-          "detail": "canary error rate 0.0000 vs SLO 0.02"
-        },
-        {
-          "name": "slo_p95",
-          "status": "pass",
-          "detail": "canary p95 0.043s vs SLO 0.5s"
-        },
-        {
-          "name": "rel_error",
-          "status": "pass",
-          "detail": "diff +0.0000, z=0.00, p=0.5000"
-        },
-        {
-          "name": "rel_p99",
-          "status": "pass",
           "detail": "p99 ratio 1.00 (limit 1.5)"
+        },
+        {
+          "name": "saturation",
+          "status": "pass",
+          "detail": "canary memory 0.0 MiB (limit 20 MiB)"
         }
       ]
     }
   ],
-  "bad_since": "2026-11-29T04:00:30+00:00",
+  "bad_since": "2026-11-29T04:15:21+00:00",
   "decision": "promote",
   "gate": 0,
-  "blast_radius_percent": 35.86,
-  "finished": "2026-11-29T04:02:00+00:00"
+  "blast_radius_percent": 36.16,
+  "finished": "2026-11-29T04:16:51+00:00"
 }

@@ -1,7 +1,7 @@
 {
   "scenario": "no_traffic",
   "service": "demo-app",
-  "started": "2026-11-29T04:05:04+00:00",
+  "started": "2026-11-29T04:21:31+00:00",
   "steps": [
     {
       "traffic_percent": 25,
@@ -33,14 +33,19 @@
           "name": "rel_p99",
           "status": "unknown",
           "detail": "not enough data (canary n=0, stable n=0, need 100)"
+        },
+        {
+          "name": "saturation",
+          "status": "unknown",
+          "detail": "not enough data (canary n=0, stable n=0, need 100)"
         }
       ]
     }
   ],
-  "bad_since": "2026-11-29T04:05:04+00:00",
-  "recovered": "2026-11-29T04:05:49+00:00",
+  "bad_since": "2026-11-29T04:21:31+00:00",
+  "recovered": "2026-11-29T04:22:16+00:00",
   "decision": "inconclusive",
   "gate": 1,
   "blast_radius_percent": 0.0,
-  "finished": "2026-11-29T04:05:49+00:00"
+  "finished": "2026-11-29T04:22:16+00:00"
 }

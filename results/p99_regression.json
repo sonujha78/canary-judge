@@ -1,45 +1,12 @@
 {
   "scenario": "p99_regression",
   "service": "demo-app",
-  "started": "2026-11-29T03:56:47+00:00",
+  "started": "2026-11-29T04:18:20+00:00",
   "steps": [
     {
       "traffic_percent": 25,
-      "stable_n": 412,
-      "canary_n": 165,
-      "decision": "promote",
-      "checks": [
-        {
-          "name": "health",
-          "status": "pass",
-          "detail": "canary is up"
-        },
-        {
-          "name": "slo_error",
-          "status": "pass",
-          "detail": "canary error rate 0.0000 vs SLO 0.02"
-        },
-        {
-          "name": "slo_p95",
-          "status": "pass",
-          "detail": "canary p95 0.044s vs SLO 0.5s"
-        },
-        {
-          "name": "rel_error",
-          "status": "pass",
-          "detail": "diff +0.0000, z=0.00, p=0.5000"
-        },
-        {
-          "name": "rel_p99",
-          "status": "pass",
-          "detail": "p99 ratio 1.02 (limit 1.5)"
-        }
-      ]
-    },
-    {
-      "traffic_percent": 50,
-      "stable_n": 292,
-      "canary_n": 253,
+      "stable_n": 404,
+      "canary_n": 128,
       "decision": "rollback",
       "checks": [
         {
@@ -55,7 +22,7 @@
         {
           "name": "slo_p95",
           "status": "pass",
-          "detail": "canary p95 0.045s vs SLO 0.5s"
+          "detail": "canary p95 0.049s vs SLO 0.5s"
         },
         {
           "name": "rel_error",
@@ -65,15 +32,20 @@
         {
           "name": "rel_p99",
           "status": "fail",
-          "detail": "p99 ratio 34.07 (limit 1.5)"
+          "detail": "p99 ratio 44.13 (limit 1.5)"
+        },
+        {
+          "name": "saturation",
+          "status": "pass",
+          "detail": "canary memory 0.0 MiB (limit 20 MiB)"
         }
       ]
     }
   ],
-  "bad_since": "2026-11-29T03:56:47+00:00",
-  "recovered": "2026-11-29T03:58:17+00:00",
+  "bad_since": "2026-11-29T04:18:20+00:00",
+  "recovered": "2026-11-29T04:19:05+00:00",
   "decision": "rollback",
   "gate": 2,
-  "blast_radius_percent": 37.25,
-  "finished": "2026-11-29T03:58:17+00:00"
+  "blast_radius_percent": 24.06,
+  "finished": "2026-11-29T04:19:05+00:00"
 }
