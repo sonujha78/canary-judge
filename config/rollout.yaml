@@ -1,0 +1,7 @@
+service: demo-app
+stable: v1
+canary: v2
+steps: [25, 50]
+step_seconds: 45
+rules:
+  min_samples: 100
