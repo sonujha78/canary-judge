@@ -13,6 +13,7 @@ class Side:
     errors: int
     p95: float      # seconds
     p99: float      # seconds
+    mem: float = 0.0  # bytes
 
 
 @dataclass
@@ -23,6 +24,7 @@ class Rules:
     max_error_diff: float = 0.005   # allowed absolute error-rate gap vs stable
     alpha: float = 0.01             # significance for the error test
     max_p99_ratio: float = 1.5      # canary p99 / stable p99
+    max_mem_bytes: float = 20 * 1024 * 1024  # saturation limit
 
 
 def evaluate(stable: Side, canary: Side, r: Rules) -> list:
@@ -34,7 +36,7 @@ def evaluate(stable: Side, canary: Side, r: Rules) -> list:
         return checks
     if not enough:
         detail = f"not enough data (canary n={canary.n}, stable n={stable.n}, need {r.min_samples})"
-        for name in ("slo_error", "slo_p95", "rel_error", "rel_p99"):
+        for name in ("slo_error", "slo_p95", "rel_error", "rel_p99", "saturation"):
             checks.append((name, UNKNOWN, detail))
         return checks
 
@@ -54,6 +56,8 @@ def evaluate(stable: Side, canary: Side, r: Rules) -> list:
     ratio = canary.p99 / stable.p99 if stable.p99 > 0 else 1.0
     checks.append(("rel_p99", PASS if ratio <= r.max_p99_ratio else FAIL,
                    f"p99 ratio {ratio:.2f} (limit {r.max_p99_ratio})"))
+    checks.append(("saturation", PASS if canary.mem <= r.max_mem_bytes else FAIL,
+                   f"canary memory {canary.mem / 1048576:.1f} MiB (limit {r.max_mem_bytes / 1048576:.0f} MiB)"))
     return checks
 
 

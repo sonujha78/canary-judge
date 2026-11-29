@@ -20,5 +20,6 @@ def side(version, job, w):
     hist = f'sum by (le)(rate(http_request_duration_seconds_bucket{{version="{version}"}}[{w}s]))'
     p95 = q(f"histogram_quantile(0.95, {hist})") or 0.0
     p99 = q(f"histogram_quantile(0.99, {hist})") or 0.0
+    mem = q(f'max(app_memory_bytes{{version="{version}"}})') or 0.0
     up = q(f'up{{job="{job}"}}') == 1.0
-    return Side(up=up, n=int(round(n)), errors=int(round(err)), p95=p95, p99=p99)
+    return Side(up=up, n=int(round(n)), errors=int(round(err)), p95=p95, p99=p99, mem=mem)

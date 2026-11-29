@@ -31,3 +31,7 @@ def test_no_traffic_is_inconclusive_never_promote():
 
 def test_crash_loop_rolls_back_without_samples():
     assert run(Side(False, 0, 0, 0.0, 0.0)) == (ROLLBACK, 2)
+
+
+def test_memory_leak_rolls_back():
+    assert run(Side(True, 2000, 2, 0.05, 0.09, mem=50 * 1024 * 1024)) == (ROLLBACK, 2)

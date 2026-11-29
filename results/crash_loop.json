@@ -1,0 +1,26 @@
+{
+  "scenario": "crash_loop",
+  "service": "demo-app",
+  "started": "2026-11-29T04:03:06+00:00",
+  "steps": [
+    {
+      "traffic_percent": 25,
+      "stable_n": 0,
+      "canary_n": 0,
+      "decision": "rollback",
+      "checks": [
+        {
+          "name": "health",
+          "status": "fail",
+          "detail": "canary is down"
+        }
+      ]
+    }
+  ],
+  "bad_since": "2026-11-29T04:03:06+00:00",
+  "recovered": "2026-11-29T04:03:51+00:00",
+  "decision": "rollback",
+  "gate": 2,
+  "blast_radius_percent": 0.0,
+  "finished": "2026-11-29T04:03:51+00:00"
+}
