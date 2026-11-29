@@ -22,6 +22,8 @@ def index():
     time.sleep(random.uniform(0.005, 0.03))
     if FAULT == "errors" and random.random() < 0.05:
         status = 500
+    if FAULT == "noisy" and random.random() < 0.003:
+        status = 500
     if FAULT == "latency_p99" and random.random() < 0.02:
         time.sleep(1.0)
     if FAULT == "leak":
